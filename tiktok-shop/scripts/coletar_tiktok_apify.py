@@ -37,16 +37,22 @@ def num(v):
     return v if isinstance(v, (int, float)) else 0
 
 
-def nota(v):
+def eh_shop(v, usar_campo):
+    """Com o campo oficial `hasTikTokShopProduct` (ator clockworks) usa-o; sem ele, cai na busca por palavras."""
+    if usar_campo:
+        return bool(v.get("hasTikTokShopProduct"))
+    texto = " ".join([str(v.get("text", ""))] + [h.get("name", "") if isinstance(h, dict) else str(h) for h in v.get("hashtags", [])])
+    return bool(SINAIS_VENDA.search(texto))
+
+
+def nota(v, usar_campo=False):
     """Nota 0-100 usando proporções (evita premiar só quem tem muita audiência)."""
     views = max(num(v.get("playCount")), 1)
     salvos, comp, coment, curt = (num(v.get("collectCount")), num(v.get("shareCount")),
                                   num(v.get("commentCount")), num(v.get("diggCount")))
     taxa_salvo, taxa_comp = salvos / views, comp / views            # sinal de intenção/utilidade
     taxa_coment, taxa_curt = coment / views, curt / views
-    texto = " ".join([str(v.get("text", ""))] + [h.get("name", "") if isinstance(h, dict) else str(h)
-                                                  for h in v.get("hashtags", [])])
-    venda = bool(SINAIS_VENDA.search(texto))
+    venda = eh_shop(v, usar_campo)
     pts = (min(taxa_salvo / 0.02, 1) * 30 + min(taxa_comp / 0.01, 1) * 25 + min(taxa_coment / 0.005, 1) * 15
            + min(taxa_curt / 0.10, 1) * 10 + min(views / 500_000, 1) * 10 + (10 if venda else 0))
     return round(pts, 1), venda
@@ -66,13 +72,15 @@ def main():
         if not (a.busca or a.hashtags): sys.exit("Informe --busca e/ou --hashtags.")
         dados = chamar_apify(a.busca, a.hashtags, a.por_busca)
         json.dump(dados, open(os.path.join(a.saida, "bruto.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    usar_campo = any("hasTikTokShopProduct" in v for v in dados)
+    print("Filtro TikTok Shop:", "campo oficial hasTikTokShopProduct" if usar_campo else "palavras na legenda (menos confiável)")
     linhas, vistos = [], set()
     for v in dados:
         url = v.get("webVideoUrl") or v.get("url")
         if not url or url in vistos or num(v.get("playCount")) < a.min_views:
             continue
         vistos.add(url)
-        n, venda = nota(v)
+        n, venda = nota(v, usar_campo)
         if a.so_shop and not venda:
             continue
         linhas.append(dict(nota=n, sinal_venda=venda, views=num(v.get("playCount")), curtidas=num(v.get("diggCount")),
@@ -90,8 +98,8 @@ def main():
     for i, l in enumerate(linhas[:a.top], 1):
         md.append(f"| {i} | {l['nota']} | {'sim' if l['sinal_venda'] else '-'} | {l['views']:,} | {l['salvos']:,} | "
                   f"{l['compart']:,} | {l['dur_s']} | {l['autor']} | {l['link']} |")
-    md += ["", "Nota = salvos/views (30) + compart./views (25) + coment./views (15) + curtidas/views (10) + alcance (10) + sinal de venda no texto (10).",
-           "Limite: 'sinal de venda' vem só de palavras na legenda/hashtags. NÃO prova vendas. Confirme no Affiliate Center/Kalodata."]
+    md += ["", "Nota = salvos/views (30) + compart./views (25) + coment./views (15) + curtidas/views (10) + alcance (10) + produto TikTok Shop vinculado (10).",
+           "Limite: 'Shop' = vídeo com produto vinculado (campo oficial, ou palavras se o campo não existir). NÃO prova vendas. Confirme no Affiliate Center/Kalodata."]
     open(os.path.join(a.saida, "ranking.md"), "w", encoding="utf-8").write("\n".join(md))
     print("\n".join(md[:4 + a.top])); print(f"\n{len(linhas)} vídeos pontuados. Arquivos em {a.saida}/")
 

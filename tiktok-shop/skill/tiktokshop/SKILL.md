@@ -16,9 +16,9 @@ Projeto: pasta `C:\FastCut\tiktok_shop` (use a mesma pasta de trabalho). Scripts
 - Antes de usar um script que não conhece, rode `--help` e leia: não adivinhe parâmetros.
 
 ## /tiktokshop pesquisar <nicho>
-1. Coleta pública (skill `apify-ultimate-scraper`, país BR, sem baixar vídeo no Apify): buscas e hashtags do nicho + TikTok Shop (ex.: "<nicho> tiktok shop", #tiktokshopbrasil, #achadinhos, #tiktokmefezcomprar). Teto de itens e de crédito definido pelo usuário (padrão: 100 itens). Salvar `coleta/bruto.json`.
-2. Ranquear (`coletar_tiktok_apify.py --arquivo coleta/bruto.json --so-shop` ou a fórmula: salvos/views 30, compart./views 25, coment./views 15, curtidas/views 10, alcance 10, sinal de Shop 10). Esta nota é **engajamento**, não venda.
-3. Baixar o top 10 com `ingest_url.py` (yt-dlp; se falhar por bloqueio, `pip install curl_cffi` para impersonação de navegador, **sem cookies**). Se ainda falhar, avise o usuário.
+1. Coleta pública (skill `apify-ultimate-scraper`, país BR, sem baixar vídeo no Apify): buscas e hashtags do nicho + TikTok Shop (ex.: "<nicho> tiktok shop", #tiktokshopbrasil, #achadinhos, #tiktokmefezcomprar). Teto de itens e de crédito definido pelo usuário (padrão: 100 itens; referência real: 90 resultados custaram US$ 0,42, crédito gratuito mensal do Apify de US$ 5). Salvar `coleta/bruto.json`.
+2. **Filtrar só vídeos com produto TikTok Shop vinculado usando o campo `hasTikTokShopProduct` do próprio bruto do Apify** (não use palavras da legenda: em teste real, "link na bio" e Shopee contaminaram o ranking). Ranquear (`coletar_tiktok_apify.py --arquivo coleta/bruto.json --so-shop` ou a fórmula: salvos/views 30, compart./views 25, coment./views 15, curtidas/views 10, alcance 10, sinal de Shop 10). Esta nota é **engajamento**, não venda.
+3. Baixar o top 10 com `ingest_url.py` (yt-dlp com `curl_cffi` já instalado neste PC; **sem cookies**). Se falhar, avise o usuário.
 4. Para cada vídeo: `transcribe.py`, `hook_finder.py`, `watch_video.py`. Ficha por vídeo em `fichas/NN.md`: link, métricas, duração, cortes (nº e tempos), frase de abertura (0–3 s falada), tipo de gancho, dor atacada, CTA, o que aparece na tela nos 3 s iniciais (olhe os quadros).
 5. Consolidar em `MODELO.md`: medianas de duração e cortes/min, % com corte nos 3 s, contagem por tipo de gancho, 10 frases de abertura, 5 padrões. **n pequeno = hipótese.**
 6. Resumo ao usuário (máx. 15 linhas).
