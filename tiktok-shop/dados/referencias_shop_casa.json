@@ -1,0 +1,85 @@
+{
+ "fonte": "Fastcut, 29/11/2026; busca BR casa/organização; só vídeos com hasTikTokShopProduct; n=10; nota=engajamento, não venda",
+ "referencias": [
+  {
+   "n": 1,
+   "gancho": "pergunta (+dor)",
+   "frase": "Achado genial pra sua cozinha e banheiro? Tá cansada de água ao redor da torneira?",
+   "dor": "água acumulada em volta da torneira",
+   "tela": "produto na bancada + mão usando; texto 'achado genial'",
+   "cta": "link embaixo"
+  },
+  {
+   "n": 2,
+   "gancho": "resultado",
+   "frase": "Depois que eu descobri essas travessas, nunca mais coloquei panela sem graça na mesa",
+   "dor": "mesa sem graça",
+   "tela": "mesa posta; texto 'parecem de rica mas são baratinhas'",
+   "cta": "carrinho laranja + escassez"
+  },
+  {
+   "n": 3,
+   "gancho": "resultado (+prova)",
+   "frase": "Olha como ficou minha geladeira depois que comecei a usar esses organizadores",
+   "dor": "geladeira desorganizada",
+   "tela": "mãos empilhando potes; sem texto",
+   "cta": "carrinho laranja"
+  },
+  {
+   "n": 4,
+   "gancho": "curiosidade",
+   "frase": "Olha que solução inteligente que criaram dessas prateleiras",
+   "dor": "falta de espaço embaixo da pia",
+   "tela": "prateleiras deslizantes; rosto em PIP",
+   "cta": "referência"
+  },
+  {
+   "n": 5,
+   "gancho": "dor",
+   "frase": "Deus que me livre de pano podre na pia da cozinha",
+   "dor": "pano sujo e molhado",
+   "tela": "rodo limpando cooktop; texto 'Deus que me livre'",
+   "cta": "carrinho laranja + escassez"
+  },
+  {
+   "n": 6,
+   "gancho": "dor (+número)",
+   "frase": "Eu odeio ter que pegar cinco utensílios só pra fazer uma salada",
+   "dor": "utensílios demais",
+   "tela": "centrífuga e fatiador em uso; só mãos",
+   "cta": "link abaixo"
+  },
+  {
+   "n": 7,
+   "gancho": "dor",
+   "frase": "Chega de sapato úmido!",
+   "dor": "sapato úmido",
+   "tela": "secador de sapato com tênis; dedo no botão",
+   "cta": "adquira o seu"
+  },
+  {
+   "n": 8,
+   "gancho": "dor (+identificação)",
+   "frase": "Se o seu banheiro tem pia de coluna e você nunca sabe onde colocar as coisas…",
+   "dor": "banheiro sem espaço",
+   "tela": "mulher empurrando gabinete; texto 'nem parece o mesmo banheiro'",
+   "cta": "carrinho laranja + escassez"
+  },
+  {
+   "n": 9,
+   "gancho": "contra-intuitivo (+preço)",
+   "frase": "Comprei esse kit de copos estilo [marca de luxo], só que muito mais barato aqui no TikTok Shop",
+   "dor": "copos bonitos são caros",
+   "tela": "unboxing; texto com nome do kit",
+   "cta": "carrinho laranja + escassez"
+  },
+  {
+   "n": 10,
+   "gancho": "número (+preço)",
+   "frase": "Esse rodo mágico é bem melhor que o tradicional e custa menos de 13 reais",
+   "dor": "rodo comum ineficiente",
+   "tela": "rodo limpando piso; seta vermelha",
+   "cta": "carrinho laranja + escassez"
+  }
+ ]
+}

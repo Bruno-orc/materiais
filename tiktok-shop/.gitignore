@@ -1,0 +1,9 @@
+entrada/*
+saida/*
+!entrada/.gitkeep
+!saida/.gitkeep
+referencias/*
+!referencias/.gitkeep
+dados/*
+!dados/.gitkeep
+!dados/referencias_shop_casa.json

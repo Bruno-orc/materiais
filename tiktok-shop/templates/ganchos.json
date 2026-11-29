@@ -1,0 +1,45 @@
+{
+  "curiosidade": [
+    "Ninguém te conta isso sobre {produto}",
+    "Descobri o motivo de {dor} e foi bem simples",
+    "Esse detalhe do {produto} eu só vi depois de comprar",
+    "Olha que solução inteligente pra {dor}"
+  ],
+  "dor": [
+    "Se você {problema}, para tudo e vê isso",
+    "Cansado de {dor}? Eu também",
+    "Acabei com {dor} gastando só R${valor}",
+    "Chega de {dor}!",
+    "Deus que me livre de {dor}",
+    "Eu odeio {problema_verbo}"
+  ],
+  "resultado": [
+    "{resultado} em {tempo} gastando R${valor}",
+    "Antes e depois de 1 semana usando {produto}",
+    "Olha como ficou {resultado} depois que comecei a usar {produto}"
+  ],
+  "prova": [
+    "Testei {n} e só esse funcionou",
+    "Comprei o mais barato para você não precisar comprar",
+    "Review sem filtro: {produto} vale ou não vale?"
+  ],
+  "contra_intuitivo": [
+    "Para de comprar {coisa_comum}. Faz isso.",
+    "Todo mundo comete esse erro: {erro}"
+  ],
+  "urgencia_real": [
+    "Só restam {n} no estoque",
+    "Cupom válido até {data}"
+  ],
+  "social": [
+    "Respondendo ao comentário de @{user}: sim, funciona",
+    "Vocês pediram: mostrei como usa de verdade"
+  ],
+  "identificacao": [
+    "Se você sofre com {dor}, esse vídeo é pra você"
+  ],
+  "preco": [
+    "Esse {produto} é bem melhor que o comum e custa menos de R${valor}",
+    "Achei {produto} por R${valor}: parece caro, mas não é"
+  ]
+}
