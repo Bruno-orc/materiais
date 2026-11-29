@@ -10,7 +10,7 @@ Projeto: pasta `C:\FastCut\tiktok_shop` (use a mesma pasta de trabalho). Scripts
 ## Regras inegociáveis
 - Tudo focado em **TikTok Shop** (legenda/hashtags com sinal de Shop, vídeos com produto à vista).
 - **Só dados públicos.** Nunca usar login, cookies ou sessão de contas TikTok do usuário (nada de `--cookies-from-browser`). Nunca guardar nem mostrar chaves.
-- Baixar vídeo de terceiros **só para análise local**; nunca reutilizar filmagem, fala ou música para postar.
+- Baixar vídeo de terceiros **só para análise local**; nunca reutilizar filmagem, fala ou música para postar, **nem em forma de cortes ou recortes** (direitos autorais e política de conteúdo não original). Material de terceiros só com autorização por escrito do dono. Reaproveitar é permitido para os vídeos do PRÓPRIO usuário (várias versões/cortes de uma mesma gravação).
 - **Zero vídeo gerado por IA** (nada de veo, kling, heygen, hypit para gerar imagem/vídeo). Só o vídeo cru do usuário.
 - Não instalar nada novo, gastar crédito pago nem postar sem o usuário confirmar. Falhou? Pare e diga onde e por quê.
 - Antes de usar um script que não conhece, rode `--help` e leia: não adivinhe parâmetros.
@@ -25,9 +25,9 @@ Projeto: pasta `C:\FastCut\tiktok_shop` (use a mesma pasta de trabalho). Scripts
 
 ## /tiktokshop editar <pasta com os vídeos crus> --produto "<nome>" [--dor "..."] [--problema "..."]
 1. Ler `MODELO.md`. Gerar 3 ganchos de TIPOS diferentes (`gerar_ganchos.py` ou escrever) para o produto, no padrão do modelo.
-2. Para cada cru: transcrever, achar melhores trechos (`clip_candidates.py`, `speech_regions.py`), cortar sem pausas (`precise_cut.py`), montar na estrutura do modelo (gancho 0–3 s com texto grande, problema, demo, detalhe, CTA "toque na cesta laranja"), legendas palavra a palavra, 9:16 1080x1920, loudness −14 LUFS, música só da biblioteca comercial (ou nenhuma). Efeitos pontuais (`effects`/Remotion) sem exagero: o produto é a estrela.
+2. Para cada cru: transcrever, achar melhores trechos (`clip_candidates.py`, `speech_regions.py`), cortar sem pausas (`precise_cut.py`), montar na estrutura do modelo (gancho 0–3 s com produto em uso e texto grande, planos de ~3 s, preço/comparação VERDADEIRA, CTA "toque no carrinho laranja"; duração-alvo ~20 s; urgência/escassez só se for real; nunca comparar com marca de luxo), legendas palavra a palavra, 9:16 1080x1920, loudness −14 LUFS, música só da biblioteca comercial (ou nenhuma). Efeitos pontuais (`effects`/Remotion) sem exagero: o produto é a estrela.
 3. Gerar **3 versões** do mesmo corpo com ganchos diferentes (A/B). Salvar em `saida/prontos/`.
-4. Checar cada uma (`pre_checa.py`: 9:16, ≤ 60 s, loudness, corte nos 3 s; e a revisão do fluxo produtor+revisor se o usuário usar). Só entregam vídeos que passaram.
+4. Checar cada uma (`pre_checa.py`: 9:16, ≤ 60 s e loudness bloqueiam; corte nos 3 s e duração 12–35 s são só avisos; e a revisão do fluxo produtor+revisor se o usuário usar). Só entregam vídeos que passaram.
 5. Enviar a versão de celular ao usuário (SendUserFile) e rodar `/tiktokshop fila`.
 
 ## /tiktokshop fila --produto "<nome>"
