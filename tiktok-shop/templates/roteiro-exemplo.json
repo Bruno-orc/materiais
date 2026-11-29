@@ -1,0 +1,13 @@
+{
+  "nome": "exemplo-produto",
+  "pasta_clipes": "entrada",
+  "musica": null,
+  "cenas": [
+    {"clipe": "gancho.mp4",  "inicio": 0, "duracao": 3, "texto": "Parei de gastar com isso depois que achei ESSE", "destaque": true, "zoom": false},
+    {"clipe": "problema.mp4", "inicio": 0, "duracao": 4, "texto": "Antes: bagunça todo dia"},
+    {"clipe": "demo.mp4",    "inicio": 0, "duracao": 6, "texto": "Olha como encaixa em 5 segundos", "velocidade": 1.0},
+    {"clipe": "detalhe.mp4", "inicio": 0, "duracao": 4, "texto": "Material reforçado e cabe tudo"},
+    {"clipe": "cta.mp4",     "inicio": 0, "duracao": 3, "texto": "Link na cesta laranja 🛒 — frete grátis hoje", "destaque": true}
+  ],
+  "legenda": "O jeito mais fácil de organizar sua casa 🏠 #tiktokshop #achadinhos #casa #organizacao"
+}
