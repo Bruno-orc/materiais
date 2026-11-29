@@ -1,9 +1,9 @@
 {
-  "curiosidade": ["Ninguém te conta isso sobre {produto}", "Descobri o motivo de {problema} e foi bem simples", "Esse detalhe do {produto} eu só vi depois de comprar"],
-  "dor": ["Se você {problema}, para tudo e vê isso", "Cansado de {problema}? Eu também", "Meu {problema} acabou com R${valor}"],
-  "resultado": ["{resultado} em {tempo} gastando R${valor}", "Antes e depois de 1 semana com {produto}"],
-  "prova": ["Testei {n} e só esse funcionou", "Comprei o mais barato pra você não precisar comprar", "Review sem filtro: vale ou não vale?"],
-  "contra_intuitivo": ["Para de comprar {coisa_comum}. Faz isso.", "Todo mundo faz {erro} e perde dinheiro"],
+  "curiosidade": ["Ninguém te conta isso sobre {produto}", "Descobri o motivo de {dor} e foi bem simples", "Esse detalhe do {produto} eu só vi depois de comprar"],
+  "dor": ["Se você {problema}, para tudo e vê isso", "Cansado de {dor}? Eu também", "Acabei com {dor} gastando só R${valor}"],
+  "resultado": ["{resultado} em {tempo} gastando R${valor}", "Antes e depois de 1 semana usando {produto}"],
+  "prova": ["Testei {n} e só esse funcionou", "Comprei o mais barato para você não precisar comprar", "Review sem filtro: {produto} vale ou não vale?"],
+  "contra_intuitivo": ["Para de comprar {coisa_comum}. Faz isso.", "Todo mundo comete esse erro: {erro}"],
   "urgencia_real": ["Só restam {n} no estoque", "Cupom válido até {data}"],
   "social": ["Respondendo ao comentário de @{user}: sim, funciona", "Vocês pediram: mostrei como usa de verdade"]
 }
