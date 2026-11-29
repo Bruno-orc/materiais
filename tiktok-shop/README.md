@@ -26,6 +26,8 @@ música, áudio, legenda de postagem) sai de um roteiro + `scripts/editar.py`.
 Coloque seus clipes em `entrada/`, copie `templates/roteiro-exemplo.json`, ajuste nomes/textos e rode o editor.
 Saída em `saida/`.
 
+- `docs/09-arquitetura-com-o-que-voce-ja-tem.md` — integração com FastCut/Motor/Apify e posição sobre raspagem
+- `scripts/coletar_tiktok_apify.py` — coleta e ranking via Apify
 - `docs/08-validacao.md` — o que foi testado, o que não, e como validar com A/B
 - `scripts/analisar_referencia.py`, `scripts/consolidar_modelo.py`, `scripts/pre_checa.py`
 
