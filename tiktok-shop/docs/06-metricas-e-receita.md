@@ -3,6 +3,9 @@
 ## Rode a calculadora
 `python3 scripts/projecao.py --preco 79.90 --custo 28 --comissao 0.06 --videos-dia 2`
 
+## Taxas (blogs, jul/2026; confirme no Seller Center)
+Desde 15/07/2026: produto < R$ 50 paga **10% + R$ 4** por item; ≥ R$ 50 paga **6% + R$ 6**. Frete grátis opcional: +6% (máx. R$ 50). Afiliado: comissão definida por você (5–30%), paga só nas vendas via criador. Sem comissão em cancelamento/reembolso no prazo pós-venda. Antes de 15/07 era 6% + R$ 4; o promo de 0% para novos vendedores aparece em um só blog, **não confirmado**.
+
 ## Hipóteses (estimativas minhas, NÃO dados garantidos)
 | Cenário | Views/vídeo | Vídeo→produto | Conversão |
 |---|---|---|---|
@@ -10,9 +13,7 @@
 | Realista | 4.000 | 1,2% | 3% |
 | Otimista | 20.000 | 1,5% | 4% |
 
-Com 60 vídeos em 30 dias, produto de R$ 79,90 e lucro unitário ~R$ 41: **conservador ≈ R$ 300 de lucro, realista ≈ R$ 3,5 mil, otimista ≈ R$ 30 mil.** Distribuição real é muito desigual: a maioria dos vídeos não vende; poucos vídeos geram quase tudo. Chegar ao realista costuma levar 2–3 meses de iteração, e muitos vendedores não passam do conservador.
-
-Taxas/comissão, frete, devoluções, impostos (MEI/Simples) e ads não estão todos no modelo; confirme as taxas atuais no Seller Center antes de decidir.
+Com 60 vídeos em 30 dias, produto de R$ 79,90, custo R$ 28 e frete subsidiado R$ 6: lucro unitário ≈ R$ 35. **Conservador ≈ R$ 270, realista ≈ R$ 3 mil, otimista ≈ R$ 25 mil** (sem ads, devoluções e impostos). A distribuição real é muito desigual: poucos vídeos geram quase tudo. Chegar ao realista costuma levar meses, e muitos não passam do conservador. Como afiliado o cálculo muda: use `--afiliado`.
 
 ## O que mais move o resultado (por ordem)
 1. **Produto**: margem ≥ 40%, preço R$ 30–120, resolve problema visível, demonstrável em 5 s.

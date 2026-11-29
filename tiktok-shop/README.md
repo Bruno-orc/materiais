@@ -7,10 +7,11 @@ música, áudio, legenda de postagem) sai de um roteiro + `scripts/editar.py`.
 
 | Etapa | O que fazer | Onde |
 |---|---|---|
-| 1. Pesquisar | Achar 5–10 vídeos vencedores do seu nicho e anotar o gancho | `docs/02-pesquisa.md` |
+| 1. Pesquisar | Coletar 10–20 vídeos vencedores, analisar e gerar o modelo | `docs/02-pesquisa.md`, `scripts/analisar_referencia.py`, `scripts/consolidar_modelo.py` |
 | 2. Roteirizar | Escolher gancho + fórmula, preencher o roteiro | `docs/03-ganchos-e-formulas.md`, `templates/` |
 | 3. Gravar | Seguir a lista de planos (shot list) | `docs/04-gravacao.md` |
 | 4. Editar | `python3 scripts/editar.py meu-roteiro.json` | `scripts/editar.py` |
+| 4b. Checar | `python3 scripts/pre_checa.py saida/video.mp4` | `scripts/pre_checa.py` |
 | 5. Postar | Checklist de legenda, horário, cesta de produto | `docs/05-postagem.md` |
 | 6. Medir | Planilha de métricas, matar/escalar | `docs/06-metricas-e-receita.md` |
 
@@ -24,3 +25,8 @@ música, áudio, legenda de postagem) sai de um roteiro + `scripts/editar.py`.
 ## Teste rápido
 Coloque seus clipes em `entrada/`, copie `templates/roteiro-exemplo.json`, ajuste nomes/textos e rode o editor.
 Saída em `saida/`.
+
+- `docs/08-validacao.md` — o que foi testado, o que não, e como validar com A/B
+- `scripts/analisar_referencia.py`, `scripts/consolidar_modelo.py`, `scripts/pre_checa.py`
+
+> Estado: estrutura testada só com vídeos sintéticos. Nenhum padrão de gancho está validado ainda; veja `docs/08-validacao.md`.

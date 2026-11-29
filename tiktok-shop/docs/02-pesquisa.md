@@ -1,24 +1,23 @@
-# Pesquisa de produtos e ganchos (manual, 45 min/semana)
+# Pesquisa de vídeos vencedores → modelo de estrutura
 
-## Fontes oficiais e gratuitas
-- **TikTok Creative Center** (Top Ads / Trend Discovery): anúncios e vídeos com maior CTR/retenção por categoria e país. Filtre Brasil, 30 dias, sua categoria.
-- **Seller Center → Oportunidades/Product Opportunities** e **Affiliate Center → Marketplace**: produtos com demanda e comissão (nomes podem mudar; confirme no painel).
-- **Busca do TikTok**: digite "achadinho [categoria]", ordene por "mais curtidos" e "este mês". Salve em uma coleção "Referências".
-- Ferramentas pagas de dados (Kalodata, FastMoss, etc.): úteis para ver vendas estimadas por produto/vídeo. Não verifiquei preços/planos; teste o plano gratuito.
+Objetivo: ter uma amostra de vídeos que realmente vendem no seu nicho e extrair **o padrão** (gancho, ritmo, duração, CTA).
 
-## Como escolher o vídeo-referência
-Sinais de vídeo vencedor: views ≥ 10× a média do perfil, comentários perguntando "onde compra", compartilhamentos altos, muitos vídeos diferentes vendendo o mesmo produto.
+## Passo a passo (1x por nicho, ~2 h; depois 30 min/semana)
+1. **Escolher o nicho/produto-candidato** (ver README).
+2. **Coletar 10 a 20 referências** do nicho:
+   - Busca no TikTok: "[produto] achadinho", ordene por mais recentes/mais curtidos; salve na coleção "Referências".
+   - Creator Center / Creative Center (Top Ads, Brasil, 30 dias, categoria, ordenado por CTR).
+   - Opcional pago: Kalodata/FastMoss para ver quais **vídeos geram vendas**, não só views.
+   - Critério: views ≥ 10× a média do perfil, comentários perguntando "onde compra", vendas visíveis.
+3. **Salvar cada vídeo como arquivo** (gravação de tela do celular serve) em `referencias/`. Esta ferramenta NÃO baixa nada por você: evita violar Termos do TikTok e dá controle ao usuário.
+4. **Analisar cada um:**
+   `python3 scripts/analisar_referencia.py referencias/ref01.mp4 --views 250000 --likes 12000 --comentarios 800 --compartilhamentos 1500 --link URL --produto "organizador"`
+   Gera `saida/refs/ref01/ficha.md` com duração, cortes, ritmo, loudness, quadros do gancho (0–3 s) e, se `faster-whisper` estiver instalado, gancho falado, tipo de gancho e CTA.
+5. **Olhar os quadros do gancho** e completar à mão: texto na tela, tem rosto/mão?, tem movimento?
+6. **Consolidar:** `python3 scripts/consolidar_modelo.py` → `saida/modelo.json` (medianas de duração, cortes/min, tipos de gancho) e `saida/roteiro-modelo.json` (esqueleto de roteiro).
+7. **Regravar com SEU produto** seguindo o esqueleto. Nunca reutilize filmagem, fala palavra por palavra ou música de terceiros.
 
-## Ficha de análise (copie para uma planilha)
-| Campo | Exemplo |
-|---|---|
-| Link | |
-| Produto / preço | |
-| Gancho (primeiros 3 s) — fala + visual | "Ninguém te conta isso sobre…" |
-| Tipo de gancho | curiosidade / dor / prova / resultado / polêmica |
-| Estrutura (cena a cena, tempo) | 0-3 gancho, 3-8 dor, 8-18 demo, 18-22 CTA |
-| Duração | 22 s |
-| Por que funciona | |
-
-## Replicar sem copiar
-Replique a **estrutura e o tipo de gancho**, nunca a filmagem, a fala palavra por palavra ou a música em destaque. Regrave com SEU produto, seu cenário, sua frase. Isso é seguro e costuma performar melhor (conteúdo repetido é rebaixado).
+## Regras de leitura dos dados
+- Menos de 8 referências = hipótese, não padrão.
+- Ganchos de **anúncio** (Creative Center) não são ganchos **orgânicos**. Teste os dois.
+- Um padrão só é "validado" quando SEUS vídeos feitos com ele superarem sua média (ver `docs/08-validacao.md`).

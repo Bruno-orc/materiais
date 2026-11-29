@@ -2,3 +2,5 @@ entrada/*
 saida/*
 !entrada/.gitkeep
 !saida/.gitkeep
+referencias/*
+!referencias/.gitkeep
