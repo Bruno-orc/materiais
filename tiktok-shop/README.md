@@ -29,6 +29,8 @@ Saída em `saida/`.
 - `docs/09-arquitetura-com-o-que-voce-ja-tem.md` — integração com FastCut/Motor/Apify e posição sobre raspagem
 - `scripts/coletar_tiktok_apify.py` — coleta e ranking via Apify
 - `docs/15-gravacao-dos-seus-produtos.md` — como gravar microfone, bastão de luz, câmera e limpadora; como enviar os crus
+- `docs/17-portfolio-de-utilitarios.md` — o que buscar, como pontuar e como montar o portfólio
+- `scripts/pontuar_produto.py` — pontuação de produtos candidatos
 - `docs/16-reaproveitar-videos.md` — o que pode e o que não pode reaproveitar
 - `docs/14-modelo-shop-casa-e-organizacao.md` — modelo real de 10 vídeos do Shop e ajustes
 - `templates/roteiro-shop.json` — roteiro de ~20 s no padrão do Shop

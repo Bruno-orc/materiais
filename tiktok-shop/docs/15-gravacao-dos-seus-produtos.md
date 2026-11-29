@@ -1,6 +1,6 @@
 # Como gravar cada produto (vídeo cru para eu editar)
 
-Assumi: microfone **Hollyland**, bastão de iluminação (LED), câmera **EMEET** (webcam?) e limpadora de estofados **VAP**. **Confirme os modelos exatos** (nome na caixa). Só fale no vídeo o que estiver na caixa/manual.
+Assumi: **Hollyland Lark M1** (você escreveu "Lark 1"; confirme), bastão de iluminação LED, **EMEET Pixy 4K** e limpadora de estofados **VAP**. Do Pixy 4K eu **não consegui verificar** as especificações: só fale o que estiver na caixa. Se o seu modelo do microfone tiver outro nome, me diga. Só fale no vídeo o que estiver na caixa/manual.
 
 ## Regras para TODOS os produtos
 | Item | Como |
