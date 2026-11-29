@@ -14,10 +14,12 @@ checks = [("9:16 (1080x1920)", (v["width"], v["height"]) == (1080, 1920), f'{v["
           (f"duração ≤ {a.max:.0f}s", dur <= a.max, f"{dur:.1f}s"),
           ("tem áudio", any(s["codec_type"] == "audio" for s in p["streams"]), ""),
           ("loudness -16 a -12 LUFS", lufs is not None and -16 <= lufs <= -12, str(lufs)),
-          ("movimento nos 3 s (≥1 corte)", cortes3 >= 1, f"{cortes3} cortes"),
+          ("AVISO movimento nos 3 s (≥1 corte; 6 de 10 refs do Shop têm)", cortes3 >= 1, f"{cortes3} cortes"),
+          ("AVISO duração 12–35 s (mediana das refs: 20 s)", 12 <= dur <= 35, f"{dur:.1f}s"),
           ("tamanho < 500 MB", int(p["format"]["size"]) < 500e6, f'{int(p["format"]["size"]) / 1e6:.0f} MB')]
 bad = 0
 for n, ok, d in checks:
-    print(("OK   " if ok else "FALHA"), n, d); bad += not ok
+    aviso = n.startswith("AVISO")          # avisos não bloqueiam: orientam
+    print(("OK    " if ok else ("AVISO " if aviso else "FALHA ")), n.replace("AVISO ", ""), d); bad += (not ok) and not aviso
 print("\nManual: gancho com texto? CTA claro? sem marca d'água? produto anexado? música comercial?")
 sys.exit(1 if bad else 0)

@@ -1,0 +1,16 @@
+{
+  "nome": "produto-shop",
+  "pasta_clipes": "entrada",
+  "musica": null,
+  "_estrutura": "Baseada em 10 vídeos de TikTok Shop (hipótese, n=10): produto em uso no 1º quadro + dor/resultado em ≤3 s, planos de ~3 s, preço/comparação, CTA 'carrinho laranja'. Duração-alvo ~20 s.",
+  "cenas": [
+    {"clipe": "gancho.mp4",  "inicio": 0, "duracao": 3,   "texto": "<GANCHO: dor ou resultado>", "destaque": true},
+    {"clipe": "demo1.mp4",   "inicio": 0, "duracao": 3,   "texto": "<ação 1 do produto>"},
+    {"clipe": "demo2.mp4",   "inicio": 0, "duracao": 3,   "texto": "<ação 2 / antes e depois>"},
+    {"clipe": "demo3.mp4",   "inicio": 0, "duracao": 3,   "texto": "<detalhe/material/tamanho>"},
+    {"clipe": "prova.mp4",   "inicio": 0, "duracao": 3,   "texto": "<resultado final ou prova>"},
+    {"clipe": "preco.mp4",   "inicio": 0, "duracao": 2.5, "texto": "<preço/comparação VERDADEIRA>"},
+    {"clipe": "cta.mp4",     "inicio": 0, "duracao": 3,   "texto": "<CTA: toque no carrinho laranja>", "destaque": true}
+  ],
+  "legenda": "<1 frase> #tiktokshopbrasil #achadinhos"
+}

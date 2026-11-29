@@ -5,9 +5,9 @@ Uso: python3 scripts/gerar_ganchos.py --produto "organizador de gaveta" --dor "g
 Só entram os ganchos cujos campos você preencheu. Saída: saida/ganchos.md (para o teste A/B de 3 ganchos)."""
 import argparse, json, os, re
 ap = argparse.ArgumentParser()
-for k in ("produto", "problema", "dor", "resultado", "tempo", "valor", "n", "coisa-comum", "erro", "data", "user"):
-    ap.add_argument(f"--{k}")
-a = vars(ap.parse_args()); a = {k.replace("-", "_"): v for k, v in a.items() if v}
+for k in ("produto", "problema", "problema_verbo", "dor", "resultado", "tempo", "valor", "n", "coisa-comum", "erro", "data", "user"):
+    ap.add_argument(f"--{k.replace('_', '-')}", dest=k)
+a = {k: v for k, v in vars(ap.parse_args()).items() if v}
 base = json.load(open(os.path.join(os.path.dirname(__file__), "..", "templates", "ganchos.json"), encoding="utf-8"))
 out, vistos = [], set()
 for tipo, lista in base.items():

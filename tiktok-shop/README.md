@@ -28,6 +28,8 @@ Saída em `saida/`.
 
 - `docs/09-arquitetura-com-o-que-voce-ja-tem.md` — integração com FastCut/Motor/Apify e posição sobre raspagem
 - `scripts/coletar_tiktok_apify.py` — coleta e ranking via Apify
+- `docs/14-modelo-shop-casa-e-organizacao.md` — modelo real de 10 vídeos do Shop e ajustes
+- `templates/roteiro-shop.json` — roteiro de ~20 s no padrão do Shop
 - `docs/13-resultados-etapa1.md` — resultados reais da primeira pesquisa (Apify + FastCut)
 - `docs/12-automacao-um-comando.md` — comando único `/tiktokshop`, o que é automático e postagem
 - `skill/tiktokshop/SKILL.md` — skill para o PC; `scripts/fila_postagem.py` — fila de postagem
