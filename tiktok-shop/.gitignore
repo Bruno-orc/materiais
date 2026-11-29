@@ -4,3 +4,5 @@ saida/*
 !saida/.gitkeep
 referencias/*
 !referencias/.gitkeep
+dados/*
+!dados/.gitkeep
