@@ -28,6 +28,8 @@ Saída em `saida/`.
 
 - `docs/09-arquitetura-com-o-que-voce-ja-tem.md` — integração com FastCut/Motor/Apify e posição sobre raspagem
 - `scripts/coletar_tiktok_apify.py` — coleta e ranking via Apify
+- `docs/12-automacao-um-comando.md` — comando único `/tiktokshop`, o que é automático e postagem
+- `skill/tiktokshop/SKILL.md` — skill para o PC; `scripts/fila_postagem.py` — fila de postagem
 - `docs/10-vendas-e-copia-do-fastcut.md` — cópia do FastCut na nuvem x PC e métrica de vendas
 - `scripts/vendas.py` — ranking de produtos por velocidade de vendas, cruzamento com vídeos e conversão por gancho
 - `docs/08-validacao.md` — o que foi testado, o que não, e como validar com A/B

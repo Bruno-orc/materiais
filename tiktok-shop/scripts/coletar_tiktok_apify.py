@@ -56,7 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--busca", nargs="*", default=[]); ap.add_argument("--hashtags", nargs="*", default=[])
     ap.add_argument("--por-busca", type=int, default=30); ap.add_argument("--top", type=int, default=15)
-    ap.add_argument("--min-views", type=int, default=20000); ap.add_argument("--arquivo")
+    ap.add_argument("--min-views", type=int, default=20000); ap.add_argument("--so-shop", action="store_true", help="só vídeos com sinal de TikTok Shop na legenda/hashtags"); ap.add_argument("--arquivo")
     ap.add_argument("--saida", default="saida/coleta")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
@@ -73,6 +73,8 @@ def main():
             continue
         vistos.add(url)
         n, venda = nota(v)
+        if a.so_shop and not venda:
+            continue
         linhas.append(dict(nota=n, sinal_venda=venda, views=num(v.get("playCount")), curtidas=num(v.get("diggCount")),
                            salvos=num(v.get("collectCount")), compart=num(v.get("shareCount")),
                            coment=num(v.get("commentCount")),
