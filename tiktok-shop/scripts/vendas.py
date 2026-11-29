@@ -22,7 +22,7 @@ ALIAS = {"id": ["id", "product_id", "id_produto", "produto_id"],
          "nome": ["nome", "produto", "title", "product_name", "titulo", "name"],
          "preco": ["preco", "preço", "price", "valor", "avg_price"],
          "vendidos_total": ["vendidos_total", "vendidos", "sold", "sold_count", "total_sales", "units_sold_total"],
-         "vendas_periodo": ["vendas_periodo", "vendas", "sales", "units_sold", "sales_7d", "periodo", "unidades_30d", "vendas_30d", "unidades vendidas 30d", "sold_30d", "units_30d"],
+         "vendas_periodo": ["vendas_periodo", "vendas", "sales", "units_sold", "sales_7d", "periodo", "unidades_30d", "vendas_30d", "unidades vendidas 30d", "sold_30d", "units_30d", "unidades_7d", "vendas_7d", "unidades vendidas 7d", "units_7d"],
          "avaliacao": ["avaliacao", "avaliação", "rating", "product_rating"],
          "comissao": ["comissao", "comissão", "commission", "commission_rate"],
          "loja": ["loja", "shop", "seller", "shop_name"], "link": ["link", "url", "product_url"]}
