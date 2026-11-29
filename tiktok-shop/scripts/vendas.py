@@ -17,12 +17,12 @@ import argparse, csv, datetime as dt, json, math, os, sys
 from collections import defaultdict
 
 LEDGER = "dados/produtos.csv"
-CAMPOS = ["data", "id", "nome", "preco", "vendidos_total", "vendas_periodo", "avaliacao", "comissao", "loja", "link"]
+CAMPOS = ["data", "id", "nome", "preco", "vendidos_total", "vendas_periodo", "periodo_dias", "avaliacao", "comissao", "loja", "link"]
 ALIAS = {"id": ["id", "product_id", "id_produto", "produto_id"],
          "nome": ["nome", "produto", "title", "product_name", "titulo", "name"],
          "preco": ["preco", "preço", "price", "valor", "avg_price"],
          "vendidos_total": ["vendidos_total", "vendidos", "sold", "sold_count", "total_sales", "units_sold_total"],
-         "vendas_periodo": ["vendas_periodo", "vendas", "sales", "units_sold", "sales_7d", "periodo"],
+         "vendas_periodo": ["vendas_periodo", "vendas", "sales", "units_sold", "sales_7d", "periodo", "unidades_30d", "vendas_30d", "unidades vendidas 30d", "sold_30d", "units_30d"],
          "avaliacao": ["avaliacao", "avaliação", "rating", "product_rating"],
          "comissao": ["comissao", "comissão", "commission", "commission_rate"],
          "loja": ["loja", "shop", "seller", "shop_name"], "link": ["link", "url", "product_url"]}
@@ -49,11 +49,11 @@ def ler_linhas(arq):
         return list(csv.DictReader(f, delimiter=";" if amostra.count(";") > amostra.count(",") else ","))
 
 
-def pegar(l, chave):
+def pegar(l, chave, com_nome=False):
     baixo = {str(k).strip().lower(): v for k, v in l.items()}
     for a in ALIAS[chave]:
-        if a in baixo and baixo[a] not in (None, ""): return baixo[a]
-    return None
+        if a in baixo and baixo[a] not in (None, ""): return (baixo[a], a) if com_nome else baixo[a]
+    return (None, None) if com_nome else None
 
 
 def carregar():
@@ -64,6 +64,8 @@ def importar(a):
     data = a.data or dt.date.today().isoformat(); novas = []
     for l in ler_linhas(a.arquivo):
         r = {c: pegar(l, c) for c in ALIAS}
+        _, alias_per = pegar(l, "vendas_periodo", True)
+        r["periodo_dias"] = numero(l.get("periodo_dias")) or (30 if alias_per and "30" in alias_per else 7)   # janela da coluna de vendas
         if not r["nome"] and not r["id"]: continue
         r["id"] = r["id"] or r["link"] or r["nome"]; r["data"] = data
         for c in ("preco", "vendidos_total", "vendas_periodo", "avaliacao", "comissao"): r[c] = numero(r[c])
@@ -88,7 +90,8 @@ def velocidades():
         if len(tot) >= 2 and (tot[-1][0] - tot[0][0]).days >= 1:
             vel, fonte = (tot[-1][1] - tot[0][1]) / (tot[-1][0] - tot[0][0]).days, f"delta em {(tot[-1][0] - tot[0][0]).days}d"
         elif f("vendas_periodo") is not None:
-            vel, fonte = f("vendas_periodo") / 7, "vendas_periodo/7 (assumindo janela de 7d: CONFIRME)"
+            dias = f("periodo_dias") or 7
+            vel, fonte = f("vendas_periodo") / dias, f"vendas do período/{dias:.0f}d" + ("" if f("periodo_dias") else " (janela assumida: CONFIRME)")
         out.append(dict(id=pid, nome=u["nome"], preco=f("preco"), av=f("avaliacao"), comissao=f("comissao"), vel=vel, fonte=fonte,
                         vendidos=f("vendidos_total"), link=u["link"], n=len(rs)))
     return out
